@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192">
+  <defs>
+    <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="192" height="192" rx="30" fill="url(#grad1)"/>
+  <g fill="white">
+    <!-- شخص ورزشکار -->
+    <circle cx="96" cy="65" r="20"/>
+    <path d="M96 90c-18 0-32 14-32 32v25h64v-25c0-18-14-32-32-32z"/>
+    
+    <!-- دمبل -->
+    <rect x="70" y="35" width="52" height="8" rx="4"/>
+    <rect x="65" y="30" width="12" height="18" rx="6"/>
+    <rect x="115" y="30" width="12" height="18" rx="6"/>
+    
+    <!-- توپ -->
+    <circle cx="75" cy="125" r="12" opacity="0.8"/>
+    <circle cx="117" cy="125" r="12" opacity="0.8"/>
+    
+    <!-- نوار ورزشی -->
+    <rect x="85" y="140" width="22" height="6" rx="3"/>
+  </g>
+  <text x="96" y="175" text-anchor="middle" fill="white" font-family="Arial" font-size="11" font-weight="bold">کلاب ورزشی</text>
+</svg>

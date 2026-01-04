@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>کمپ تمرینی خراسان</title>
+    <meta name="theme-color" content="#667eea">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="کمپ تمرینی خراسان">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="icon-192.svg">
+    <link rel="apple-touch-icon" href="icon-192.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- صفحه ورود -->
+    <div id="loginScreen" class="login-screen">
+        <div class="login-container">
+            <div class="login-logo">
+                <div class="logo-icon">🏋️‍♂️</div>
+                <h1>کمپ تمرینی خراسان</h1>
+                <p>سیستم مدیریت شاگردان</p>
+                <small>داده‌های شما در حافظه دستگاه محفوظ می‌مانند</small>
+            </div>
+            <form id="loginForm" class="login-form">
+                <div class="input-group">
+                    <input type="password" id="passwordInput" placeholder="رمز عبور را وارد کنید" required>
+                    <button type="submit">ورود</button>
+                </div>
+                <div id="loginError" class="login-error" style="display: none;">
+                    رمز عبور اشتباه است!
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- اپلیکیشن اصلی -->
+    <div id="mainApp" class="app-container" style="display: none;">
+        <!-- Header -->
+        <header class="app-header">
+            <button id="menuToggle" class="menu-toggle">☰</button>
+            <h1>کمپ ورزشی خراسان</h1>
+            <button id="logoutBtn" class="logout-btn" title="خروج از سیستم">
+                <svg class="logout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                    <polyline points="16,17 21,12 16,7" />
+                    <line x1="21" y1="12" x2="9" y2="12" />
+                </svg>
+                <span class="logout-text">خروج</span>
+            </button>
+        </header>
+
+        <!-- Sidebar -->
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h2>منوی اصلی</h2>
+                <button id="closeSidebar" class="close-sidebar">×</button>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="#" data-section="dashboard" class="menu-item active">📊 داشبورد</a></li>
+                <li><a href="#" data-section="add-student" class="menu-item">➕ ثبت شاگرد جدید</a></li>
+                <li><a href="#" data-section="all-students" class="menu-item">👥 لیست تمام شاگردان</a></li>
+                <li><a href="#" data-section="debtor-students" class="menu-item">💰 شاگردان بدهکار</a></li>
+                <li><a href="#" data-section="canteen-debts" class="menu-item">🍽️ باقی داری کانتین</a></li>
+                <li><a href="#" data-section="club-expenses" class="menu-item">📝 مصارف کلب</a></li>
+                <li class="sidebar-divider"></li>
+                <li><a href="#" id="sidebarLogout" class="menu-item logout-menu-item">🚪 خروج از سیستم</a></li>
+            </ul>
+        </nav>
+
+        <!-- Overlay -->
+        <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="content-section active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-info">
+                            <h3>تعداد کل شاگردان</h3>
+                            <span id="totalStudents">0</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">💰</div>
+                        <div class="stat-info">
+                            <h3>مجموع درآمد ماهانه</h3>
+                            <span id="totalRevenue">0 افغانی</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🍽️</div>
+                        <div class="stat-info">
+                            <h3>کل بدهی کانتین</h3>
+                            <span id="totalCanteenDebt">0 افغانی</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⚠️</div>
+                        <div class="stat-info">
+                            <h3>شاگردان بدهکار</h3>
+                            <span id="totalDebtors">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- آلارم‌ها -->
+                <div id="alertsSection" class="alerts-section" style="display: none;">
+                    <h2>🔔 آلارم‌های تمدید ثبت نام</h2>
+                    <div id="alertsList"></div>
+                </div>
+
+                <!-- آمار بر اساس زمان -->
+                <div class="time-stats-section">
+                    <h2>📈 آمار بر اساس زمان تمرین</h2>
+                    <div id="timeStats"></div>
+                </div>
+            </section>
+
+            <!-- Add Student Section -->
+            <section id="add-student" class="content-section">
+                <h2>➕ اضافه کردن شاگرد جدید</h2>
+                <form id="studentForm" class="student-form">
+                    <!-- عکس شاگرد -->
+                    <div class="photo-section">
+                        <div class="photo-preview" id="photoPreview">
+                            <div class="photo-placeholder">
+                                <span>📷</span>
+                                <p>عکس شاگرد</p>
+                            </div>
+                        </div>
+                        <div class="photo-buttons">
+                            <button type="button" id="takePhotoBtn">گرفتن عکس</button>
+                            <button type="button" id="selectPhotoBtn">انتخاب از گالری</button>
+                            <button type="button" id="removePhotoBtn" style="display: none;">حذف عکس</button>
+                        </div>
+                        <input type="file" id="photoInput" accept="image/*" capture="environment"
+                            style="display: none;">
+                        <input type="file" id="galleryInput" accept="image/*" style="display: none;">
+                    </div>
+
+                    <!-- اطلاعات شخصی -->
+                    <div class="form-section">
+                        <h3>اطلاعات شخصی</h3>
+                        <div class="form-row">
+                            <input type="text" id="studentName" placeholder="نام شاگرد" required>
+                            <input type="text" id="studentLastName" placeholder="تخلص" required>
+                        </div>
+                        <div class="form-row">
+                            <input type="text" id="fatherName" placeholder="نام پدر" required>
+                            <input type="text" id="studentPhone" placeholder="شماره تلفن" required>
+                        </div>
+                    </div>
+
+                    <!-- اطلاعات تمرین -->
+                    <div class="form-section">
+                        <h3>اطلاعات تمرین</h3>
+                        <div class="form-row">
+                            <select id="studentTime" required>
+                                <option value="">انتخاب زمان تمرین</option>
+                                <option value="صبح">صبح</option>
+                                <option value="ظهر">ظهر</option>
+                                <option value="عصر">عصر</option>
+                                <option value="شب">شب</option>
+                            </select>
+                            <input type="number" id="monthlyFee" placeholder="مقدار فیس" required>
+                        </div>
+                    </div>
+
+                    <!-- اطلاعات پرداخت -->
+                    <div class="form-section">
+                        <h3>اطلاعات پرداخت</h3>
+                        <div class="form-row">
+                            <select id="paymentMonth" required>
+                                <option value="">بابت کدام ماه</option>
+                                <option value="حمل">حمل</option>
+                                <option value="ثور">ثور</option>
+                                <option value="جوزا">جوزا</option>
+                                <option value="سرطان">سرطان</option>
+                                <option value="اسد">اسد</option>
+                                <option value="سنبله">سنبله</option>
+                                <option value="میزان">میزان</option>
+                                <option value="عقرب">عقرب</option>
+                                <option value="قوس">قوس</option>
+                                <option value="جدی">جدی</option>
+                                <option value="دلو">دلو</option>
+                                <option value="حوت">حوت</option>
+                            </select>
+                            <input type="date" id="registrationDate" required>
+                        </div>
+                    </div>
+
+                    <!-- یادداشت -->
+                    <div class="form-section">
+                        <h3>یادداشت (اختیاری)</h3>
+                        <textarea id="studentNotes" placeholder="یادداشت‌های مربوط به شاگرد..." rows="3"></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">اضافه کردن شاگرد</button>
+                </form>
+            </section>
+
+            <!-- All Students Section -->
+            <section id="all-students" class="content-section">
+                <h2>👥 لیست تمام شاگردان</h2>
+                <div class="search-controls">
+                    <input type="text" id="searchBox" placeholder="جستجو بر اساس نام، تخلص یا شماره تلفن...">
+                    <select id="timeFilter">
+                        <option value="">همه زمان‌ها</option>
+                        <option value="صبح">صبح</option>
+                        <option value="ظهر">ظهر</option>
+                        <option value="عصر">عصر</option>
+                        <option value="شب">شب</option>
+                    </select>
+                </div>
+                <div id="studentsList"></div>
+                <div class="pagination" id="pagination"></div>
+            </section>
+
+            <!-- Debtor Students Section -->
+            <section id="debtor-students" class="content-section">
+                <h2>💰 شاگردان بدهکار</h2>
+                <div id="debtorStudentsList"></div>
+            </section>
+
+            <!-- Canteen Debts Section -->
+            <section id="canteen-debts" class="content-section">
+                <h2>🍽️ مدیریت باقی داری کانتین</h2>
+
+                <!-- فرم اضافه کردن بدهی -->
+                <div class="add-debt-form">
+                    <h3>اضافه کردن بدهی جدید</h3>
+                    <form id="canteenDebtForm">
+                        <div class="form-row">
+                            <input type="text" id="debtPersonName" placeholder="نام شخص" required>
+                            <input type="text" id="debtItem" placeholder="نام کالا (مثل: دستکش)" required>
+                        </div>
+                        <div class="form-row">
+                            <input type="number" id="debtAmount" placeholder="مبلغ بدهی" required>
+                            <input type="date" id="debtDate" required>
+                        </div>
+                        <div class="form-row">
+                            <textarea id="debtDescription" placeholder="توضیحات (اختیاری)" rows="2"></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">اضافه کردن بدهی</button>
+                    </form>
+                </div>
+
+                <!-- لیست بدهی‌ها -->
+                <div class="debts-list">
+                    <h3>لیست بدهی‌های کانتین</h3>
+                    <div id="canteenDebtsList"></div>
+                </div>
+            </section>
+
+            <!-- Club Expenses Section -->
+            <section id="club-expenses" class="content-section">
+                <h2>📝 مصارف کلب</h2>
+
+                <!-- فرم اضافه کردن مصرف -->
+                <div class="add-expense-form">
+                    <h3>اضافه کردن مصرف جدید</h3>
+                    <form id="expenseForm">
+                        <div class="form-row">
+                            <input type="text" id="expenseText" placeholder="شرح مصرف..." required>
+                            <input type="date" id="expenseDate" required>
+                        </div>
+                        <button type="submit" class="submit-btn">اضافه کردن</button>
+                    </form>
+                </div>
+
+                <!-- لیست مصارف -->
+                <div class="expenses-list">
+                    <h3>لیست مصارف</h3>
+                    <div id="expensesList"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal برای نمایش عکس بزرگ -->
+    <div id="photoModal" class="modal" style="display: none;">
+        <div class="modal-content photo-modal">
+            <span class="close">&times;</span>
+            <img id="modalPhoto" src="" alt="عکس شاگرد">
+        </div>
+    </div>
+
+    <!-- نصب PWA -->
+    <div id="installPrompt" class="install-prompt" style="display: none;">
+        <div class="install-content">
+            <h3>نصب اپلیکیشن</h3>
+            <p>این اپلیکیشن را روی دستگاه خود نصب کنید تا آفلاین استفاده کنید</p>
+            <div class="install-buttons">
+                <button id="installBtn">نصب</button>
+                <button id="dismissBtn">بعداً</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
